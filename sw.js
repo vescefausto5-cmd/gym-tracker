@@ -1,9 +1,9 @@
 /* =====================================
-   GYM TRACKER - SERVICE WORKER v44
+   GYM TRACKER - SERVICE WORKER v45
    CACHE OFFLINE COMPLETA
 ===================================== */
 
-const CACHE_NAME = "gym-tracker-v44";
+const CACHE_NAME = "gym-tracker-v45";
 
 const APP_FILES = [
     "./",
