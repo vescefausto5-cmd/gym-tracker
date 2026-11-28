@@ -368,8 +368,8 @@ let gymData = GymDB.getData();
 
 function saveGymData() { return GymDB.saveData(gymData); }
 function saveWorkout(workout) { gymData.workouts.push(workout); if (saveGymData()) return true; gymData.workouts.pop(); return false; }
-function saveBodyWeight(entry) { gymData.bodyWeight.push(entry); gymData.profile.weight = entry.weight; saveGymData(); }
-function saveCardio(entry) { gymData.cardio.push(entry); saveGymData(); }
+function saveBodyWeight(entry) { const previousWeight = gymData.profile.weight; gymData.bodyWeight.push(entry); gymData.profile.weight = entry.weight; if (saveGymData()) return true; gymData.bodyWeight.pop(); gymData.profile.weight = previousWeight; return false; }
+function saveCardio(entry) { gymData.cardio.push(entry); if (saveGymData()) return true; gymData.cardio.pop(); return false; }
 
 const ThemeManager = {
     key: "gymTrackerTheme",
@@ -1004,7 +1004,7 @@ function setupCardio() {
         if (!duration || duration <= 0) { alert("Inserisci una durata valida."); return; }
         if (speed < 0 || incline < 0) { alert("Valori non possono essere negativi."); return; }
 
-        saveCardio({ date: new Date().toISOString(), duration, speed, incline });
+        if (!saveCardio({ date: new Date().toISOString(), duration, speed, incline })) { alert("Salvataggio cardio non riuscito. I valori restano disponibili: riprova."); return; }
         document.getElementById("cardio-duration").value = "";
         document.getElementById("cardio-speed").value = "";
         document.getElementById("cardio-incline").value = "";
@@ -1048,7 +1048,7 @@ function setupBodyWeight() {
         const input = document.getElementById("body-weight");
         const weight = Number(input.value);
         if (!weight || weight <= 0 || weight > 500) { alert("Inserisci un peso valido."); return; }
-        saveBodyWeight({ date: new Date().toISOString(), weight });
+        if (!saveBodyWeight({ date: new Date().toISOString(), weight })) { alert("Salvataggio peso non riuscito. Il valore resta disponibile: riprova."); return; }
         input.value = "";
         renderProgress();
         alert("Peso corporeo registrato!");
