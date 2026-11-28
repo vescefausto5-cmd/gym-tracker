@@ -373,7 +373,7 @@ function saveCardio(entry) { gymData.cardio.push(entry); if (saveGymData()) retu
 
 const ThemeManager = {
     key: "gymTrackerTheme",
-    colors: { green: "#16a34a", red: "#dc3545", purple: "#8b5cf6", blue: "#2563eb" },
+    colors: { green: "#c6fa54", red: "#ff7180", purple: "#b69aff", blue: "#79a9ff" },
 
     init() {
         const savedTheme = localStorage.getItem(this.key) || "green";
@@ -388,7 +388,7 @@ const ThemeManager = {
         document.documentElement.dataset.theme = theme;
         localStorage.setItem(this.key, theme);
         const metaTheme = document.getElementById("meta-theme-color");
-        if (metaTheme) metaTheme.setAttribute("content", this.colors[theme]);
+        if (metaTheme) metaTheme.setAttribute("content", "#101113");
         document.querySelectorAll(".theme-choice").forEach(button => {
             button.classList.toggle("active", button.dataset.theme === theme);
         });
@@ -972,8 +972,11 @@ function renderHistory() {
         summary.className = "history-summary";
         summary.textContent = `${completedSets} serie completate`;
 
-        const details = document.createElement("div");
+        const details = document.createElement("details");
         details.className = "history-details";
+        const toggle = document.createElement("summary");
+        toggle.textContent = "Dettaglio esercizi";
+        details.appendChild(toggle);
 
         exercises.forEach(exercise => {
             const completed = (exercise.sets || []).filter(s => s.completed);
@@ -1245,6 +1248,7 @@ function setupNavigation() {
             const section = document.getElementById(button.dataset.section);
             if (!section) return;
             section.classList.add("active");
+            window.scrollTo(0, 0);
             if (button.dataset.section === "history") renderHistory();
             if (button.dataset.section === "progress") renderProgress();
             if (button.dataset.section === "cardio") renderCardioHistory();
