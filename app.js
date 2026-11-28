@@ -604,6 +604,7 @@ function removeExerciseFromCurrentRoutine(exerciseIndex) {
     renderRoutine(currentRoutine, currentWorkout);
 }
 
+let trainingExpanded = false;
 function renderExercises() {
     const container = document.getElementById("exercise-list");
     if (!container) return;
@@ -639,12 +640,32 @@ function renderExercises() {
         removeBtn.addEventListener("click", () => removeExerciseFromCurrentRoutine(exerciseIndex));
 
         actionsDiv.append(tag, removeBtn);
+        const preview = ExerciseKnowledgeBase.find(exercise.name);
+        if (preview?.image) {
+            const thumb = document.createElement("img");
+            thumb.className = "exercise-thumb";
+            thumb.src = preview.image;
+            thumb.alt = "";
+            thumb.loading = "lazy";
+            thumb.onerror = () => thumb.remove();
+            header.appendChild(thumb);
+        }
         header.append(infoDiv, actionsDiv);
         card.appendChild(header);
 
         const guideElement = createExerciseGuideElement(exercise.name);
         if (guideElement) card.appendChild(guideElement);
 
+        const series = document.createElement("details");
+        series.className = "exercise-series";
+        series.open = trainingExpanded || exercise.sets.some(s => s.completed);
+        const seriesTitle = document.createElement("summary");
+        seriesTitle.textContent = "Registra serie · " + exercise.sets.filter(s => s.completed).length + "/" + exercise.sets.length;
+        series.appendChild(seriesTitle);
+        const labels = document.createElement("div");
+        labels.className = "set-row set-labels";
+        labels.innerHTML = "<span>Serie</span><span>Kg</span><span>Rip.</span><span>✓</span>";
+        series.appendChild(labels);
         exercise.sets.forEach((set, setIndex) => {
             const row = document.createElement("div");
             row.className = "set-row";
@@ -707,9 +728,10 @@ function renderExercises() {
             });
 
             row.append(number, kg, reps, complete);
-            card.appendChild(row);
+            series.appendChild(row);
         });
 
+        card.appendChild(series);
         container.appendChild(card);
     });
 
@@ -810,6 +832,10 @@ function updateSummary() {
             summary.appendChild(progress);
         }
         progress.textContent = `${completedSets} di ${totalSets} serie completate · ${percentage}%`;
+        let meter = summary.querySelector("progress");
+        if (!meter) { meter = document.createElement("progress"); meter.setAttribute("aria-label","Avanzamento allenamento"); summary.appendChild(meter); }
+        meter.max = Math.max(totalSets, 1); meter.value = completedSets;
+        updateQuickStats();
     }
 }
 
@@ -1097,7 +1123,12 @@ function populateExerciseSelect() {
     if (prev && names.has(prev)) select.value = prev;
 }
 
+function updateQuickStats() {
+    const values = {"quick-workouts":gymData.workouts.length,"quick-sets":getCompletedSetCount(),"quick-weight":getLatestWeight() + " kg"};
+    Object.entries(values).forEach(([id,value]) => { const el = document.getElementById(id); if(el) el.textContent = value; });
+}
 function renderProgress() {
+    updateQuickStats();
     const workoutStat = document.getElementById("stat-workouts");
     const setStat = document.getElementById("stat-sets");
     const cardioStat = document.getElementById("stat-cardio");
@@ -1353,6 +1384,26 @@ document.addEventListener("DOMContentLoaded", () => {
     setupCardio();
     setupBodyWeight();
     setupAddExerciseUI();
+    const addPanel = document.getElementById("add-exercise-panel");
+    const addButton = document.getElementById("toggle-add-exercise");
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop hidden";
+    document.body.appendChild(backdrop);
+    const syncModal = () => {
+        const open = !addPanel.classList.contains("hidden");
+        backdrop.classList.toggle("hidden", !open);
+        document.body.classList.toggle("modal-open", open);
+        addButton.setAttribute("aria-expanded", String(open));
+        if (!open && addPanel.contains(document.activeElement)) addButton.focus();
+    };
+    new MutationObserver(syncModal).observe(addPanel,{attributes:true,attributeFilter:["class"]});
+    backdrop.addEventListener("click",()=>addPanel.classList.add("hidden"));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")addPanel.classList.add("hidden");});
+    document.getElementById("start-training")?.addEventListener("click",()=>{
+        trainingExpanded = true;
+        document.querySelectorAll(".exercise-series").forEach(el=>el.open=true);
+        document.getElementById("exercise-list")?.scrollIntoView({behavior:"smooth",block:"start"});
+    });
 
     document.querySelectorAll(".routine-button").forEach(button => {
         button.addEventListener("click", () => renderRoutine(button.dataset.routine));
