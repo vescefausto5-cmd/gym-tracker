@@ -1266,23 +1266,41 @@ function exportGymBackup() {
 function importGymBackup(file) {
     if (!file) return;
     const reader = new FileReader();
+    reader.onerror = () => alert("Impossibile leggere il file di backup. I dati attuali sono invariati.");
     reader.onload = function(event) {
         try {
             const imported = JSON.parse(event.target.result);
-            if (!imported || !Array.isArray(imported.workouts) || !imported.profile) throw new Error();
-            gymData = {
+            const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
+            if (!isObject(imported) || !Array.isArray(imported.workouts) || !isObject(imported.profile)) throw new Error("Struttura non valida");
+            for (const key of ["bodyWeight", "cardio"]) {
+                if (key in imported && !Array.isArray(imported[key])) throw new Error("Struttura non valida");
+            }
+            if ("routines" in imported && !isObject(imported.routines)) throw new Error("Schede non valide");
+            const validSets = sets => Array.isArray(sets) && sets.every(isObject);
+            if (!imported.workouts.every(w => isObject(w) && Array.isArray(w.exercises) && w.exercises.every(e => isObject(e) && typeof e.name === "string" && validSets(e.sets)))) throw new Error("Allenamenti non validi");
+            if (!(imported.bodyWeight || []).every(e => isObject(e) && Number.isFinite(e.weight) && e.weight > 0)) throw new Error("Peso non valido");
+            if (!(imported.cardio || []).every(e => isObject(e) && Number.isFinite(e.duration) && e.duration > 0)) throw new Error("Cardio non valido");
+            const nextData = {
                 ...JSON.parse(JSON.stringify(GymDB.initialData)),
                 ...imported,
-                profile: { ...GymDB.initialData.profile, ...(imported.profile || {}) },
-                workouts: Array.isArray(imported.workouts) ? imported.workouts : [],
-                bodyWeight: Array.isArray(imported.bodyWeight) ? imported.bodyWeight : [],
-                cardio: Array.isArray(imported.cardio) ? imported.cardio : [],
+                profile: { ...GymDB.initialData.profile, ...imported.profile },
+                workouts: imported.workouts,
+                bodyWeight: imported.bodyWeight || [],
+                cardio: imported.cardio || [],
                 routines: { ...GymDB.initialData.routines, ...(imported.routines || {}) }
             };
-            saveGymData();
+            if (!confirm("Il ripristino sostituirà i dati salvati con quelli del backup. Vuoi continuare?")) return;
+            if (!GymDB.saveData(nextData)) {
+                alert("Ripristino non riuscito. I dati attuali sono invariati.");
+                return;
+            }
+            gymData = nextData;
             location.reload();
         } catch {
-            alert("Impossibile importare il backup: file non valido.");
+            alert("Impossibile importare il backup: file non valido. I dati attuali sono invariati.");
+        } finally {
+            const input = document.getElementById("import-backup");
+            if (input) input.value = "";
         }
     };
     reader.readAsText(file);
