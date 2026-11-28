@@ -1005,3 +1005,50 @@ body { padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
 footer { padding:15px; }
 @media (max-width:700px) { .app-container { padding:16px 14px 20px; } .routine-tools { gap:6px; } .section-heading { margin-bottom:14px; } .theme-panel { flex-wrap:wrap; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+
+
+/* Premium dashboard layout */
+.app-header {background:linear-gradient(120deg,#101113 45%,#20291a);border-bottom:0}
+.brand h1 {font-size:21px;letter-spacing:-.4px}
+.brand p {font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.settings-panel {margin:0 0 12px;text-align:right}
+.settings-panel > summary {display:inline-block;padding:8px 12px;border:1px solid var(--border);border-radius:20px}
+.settings-panel .theme-panel {text-align:left}
+.training-label {display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1.6px;font-weight:800;margin-bottom:10px}
+.routine-selector {gap:8px}
+.routine-button {border:1px solid var(--border);font-size:14px;min-height:48px}
+.routine-button.active {box-shadow:0 4px 20px #c6fa5422;border-color:var(--accent)}
+.routine-summary {background:radial-gradient(ellipse at top right,#38432a 0%,transparent 65%),var(--surface);padding:22px;margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.routine-summary h3 {font-size:24px;letter-spacing:-.6px}
+.routine-summary progress {width:100%;height:8px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--border)}
+.routine-summary progress::-webkit-progress-bar {background:var(--border)}
+.routine-summary progress::-webkit-progress-value {background:var(--accent);border-radius:20px}
+.start-training {margin:0 0 16px;border-radius:0 0 16px 16px;min-height:54px;font-size:17px}
+.quick-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 24px}
+.quick-stats > div {background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 8px;min-width:0}
+.quick-stats strong {display:block;color:var(--accent);font-size:clamp(15px,4.6vw,24px);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.quick-stats small {display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.exercise-list-title {font-size:21px;margin:0 0 12px;letter-spacing:-.4px}
+.exercise-list {gap:10px;scroll-margin-top:12px}
+.exercise-card {padding:12px;background:linear-gradient(135deg,#24272b,var(--surface) 70%);border-radius:16px}
+.exercise-header {display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.exercise-header:has(.exercise-thumb) {grid-template-columns:84px minmax(0,1fr) auto}
+.exercise-thumb {width:84px;height:86px;object-fit:contain;background:#fff;border-radius:10px}
+.exercise-header-actions {flex-direction:column;align-items:flex-end;gap:7px}
+.exercise-tag {border:1px solid var(--accent);background:transparent;padding:4px 7px;font-size:10px}
+.exercise-card h3 {font-size:16px;line-height:1.2}
+.exercise-header p {font-size:11px;line-height:1.35}
+.exercise-guide {background:transparent;border:0;margin:6px 0}
+.exercise-guide summary {padding:7px 0;color:var(--muted);font-size:11px}
+.exercise-series {border-top:1px solid var(--border);margin-top:5px;padding-top:8px}
+.exercise-series > summary {color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;padding:7px 0}
+.set-labels {font-size:10px;color:var(--muted);text-transform:uppercase;text-align:center}
+.floating-add {position:fixed;right:max(18px,calc((100vw - 1050px)/2));bottom:calc(84px + env(safe-area-inset-bottom));z-index:51;width:56px;height:56px;border:0;border-radius:50%;background:var(--accent);color:#101113;font-size:35px;font-weight:400;line-height:1;box-shadow:0 5px 24px #0008}
+.modal-backdrop {position:fixed;inset:0;background:#000b;z-index:90}
+.modal-open {overflow:hidden}
+.add-exercise-panel {position:fixed;z-index:91;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,540px);max-height:80vh;overflow:auto;margin:0;padding:20px;box-shadow:0 20px 70px #0009}
+.management-panel {border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:16px;margin-top:20px}
+.management-panel > summary {font-weight:700;cursor:pointer;color:var(--muted)}
+.management-panel .routine-tools {margin-top:14px}
+.rest-timer {z-index:52;margin-right:80px}
+@media(max-width:360px){.exercise-header:has(.exercise-thumb){grid-template-columns:64px minmax(0,1fr) auto}.exercise-thumb{width:64px;height:72px}}
