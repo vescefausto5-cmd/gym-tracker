@@ -107,7 +107,7 @@ const ExerciseKnowledgeBase = {
         },
         "Stacco rumeno con manubri": {
             muscles: "Femorali e glutei",
-            keywords: ["stacco rumeno", "stacco rumeno con manubri", "rdl manubri", "romanian deadlift dumbbells"],
+            keywords: ["stacco rumeno con manubri", "rdl manubri", "romanian deadlift dumbbells"],
             image: "./assets/exercises/rdl-dumbbells.jpg",
             execution: "In piedi con i manubri davanti alle cosce e ginocchia leggermente flesse, spingi il bacino indietro mantenendo la colonna in posizione neutra. Scendi fin dove riesci a mantenere questa posizione e senti lavorare la parte posteriore delle cosce; non è necessario raggiungere una quota fissa. Risali riportando il bacino in avanti senza inarcare la schiena.",
             mistakes: [
@@ -214,7 +214,7 @@ const ExerciseKnowledgeBase = {
         },
         "Curl bicipiti": {
             muscles: "Bicipiti",
-            keywords: ["curl bicipiti", "curl bilanciere", "curl manubri"],
+            keywords: ["curl bicipiti", "bicep curl"],
             image: "./assets/exercises/bicep-curl.jpg",
             execution: "In piedi con manubri o bilanciere, gomiti fermi lungo i fianchi. Fletti l'avambraccio portando il carico verso le spalle senza muovere i gomiti in avanti.",
             mistakes: [
@@ -266,7 +266,19 @@ const ExerciseKnowledgeBase = {
                 "Alzare troppo i glutei"
             ],
             tip: "Immagina di voler avvicinare gomiti e punte dei piedi senza muoverli."
-        }
+        },
+        "Pectoral machine": {"muscles":"Pettorali","keywords":["pec deck","pectoral","butterfly machine"],"image":null,"execution":"Regola il sedile e appoggia il busto. Con gomiti leggermente flessi o sugli appositi supporti, avvicina le braccia davanti al petto e torna lentamente entro un'ampiezza confortevole.","mistakes":["Forzare le spalle indietro","Slanciare il carico"],"tip":"Adatta la posizione alla geometria della macchina."},
+        "Leg curl seduto": {"muscles":"Femorali","keywords":["seated leg curl","leg curl da seduto"],"image":null,"execution":"Allinea le ginocchia al perno, regola il fermo sulle cosce e il rullo sopra le caviglie. Fletti le ginocchia mantenendo il bacino stabile, poi ritorna lentamente.","mistakes":["Sollevare il bacino","Lasciare cadere il carico"],"tip":"Mantieni le cosce a contatto con il supporto."},
+        "Leg curl sdraiato": {"muscles":"Femorali","keywords":["lying leg curl","prone leg curl","leg curl prono"],"image":null,"execution":"Sdraiati sul supporto, allinea le ginocchia al perno e posiziona il rullo sopra le caviglie. Fletti le ginocchia senza sollevare il bacino, poi ritorna con controllo.","mistakes":["Inarcare la schiena","Usare lo slancio"],"tip":"Regola il carico per mantenere il bacino stabile."},
+        "Curl con bilanciere": {"muscles":"Bicipiti e brachiale","keywords":["curl bilanciere","barbell curl","curl con bilanciere ez","ez bar curl"],"image":null,"execution":"In piedi con presa confortevole, fletti i gomiti mantenendo il tronco stabile e abbassa il bilanciere lentamente.","mistakes":["Slanciare il busto","Piegare eccessivamente i polsi"],"tip":"Usa una presa che non provochi fastidio ai polsi."},
+        "Curl con manubri": {"muscles":"Bicipiti e brachiale","keywords":["curl manubri","dumbbell curl"],"image":null,"execution":"Con manubri ai lati, fletti i gomiti mantenendo il busto stabile. Ruota i palmi verso l'alto se confortevole e ritorna lentamente.","mistakes":["Dondolare","Lasciare cadere i manubri"],"tip":"Controlla ogni braccio separatamente."},
+        "Stacco rumeno con bilanciere": {"muscles":"Femorali e glutei","keywords":["rdl bilanciere","barbell romanian deadlift","stacco rumeno bilanciere"],"image":null,"execution":"Con bilanciere vicino alle cosce e ginocchia leggermente flesse, arretra il bacino mantenendo il tronco stabile. Scendi entro l'ampiezza controllabile e risali estendendo le anche.","mistakes":["Allontanare il bilanciere dal corpo","Forzare la profondità"],"tip":"Non è necessario raggiungere il pavimento."},
+        "Squat con bilanciere": {"muscles":"Quadricipiti e glutei","keywords":["barbell squat","back squat","squat bilanciere"],"image":null,"execution":"Con bilanciere stabile sulle spalle e supporti di sicurezza regolati, fletti anche e ginocchia mantenendo i piedi appoggiati. Risali con controllo.","mistakes":["Perdere l'appoggio dei piedi","Forzare una profondità non controllabile"],"tip":"Scegli una profondità compatibile con mobilità e controllo."},
+        "Panca inclinata con manubri": {"muscles":"Pettorali, deltoidi anteriori e tricipiti","keywords":["incline dumbbell press","spinte manubri panca inclinata"],"image":null,"execution":"Con schienale inclinato e piedi stabili, abbassa i manubri ai lati del torace entro un'ampiezza confortevole e spingi verso l'alto.","mistakes":["Rimbalzare in basso","Perdere stabilità dei polsi"],"tip":"Mantieni gli avambracci allineati al carico."},
+        "Hammer curl": {"muscles":"Brachiale, brachioradiale e bicipiti","keywords":["curl martello","hammer curls"],"image":null,"execution":"Con palmi rivolti uno verso l'altro, fletti i gomiti senza oscillare il busto e abbassa lentamente.","mistakes":["Slanciare i manubri","Piegare i polsi"],"tip":"Mantieni la presa neutra."},
+        "Calf raise in piedi": {"muscles":"Gastrocnemio e soleo","keywords":["standing calf raise","calf in piedi"],"image":null,"execution":"Con appoggio stabile sull'avampiede, solleva i talloni e abbassali lentamente entro un'ampiezza confortevole.","mistakes":["Rimbalzare","Perdere equilibrio"],"tip":"Usa un sostegno stabile."},
+        "Plank": {"muscles":"Addome e core","keywords":["forearm plank","plank a terra"],"image":null,"execution":"Appoggia avambracci e punte dei piedi a terra, mantieni il tronco stabile e respira regolarmente.","mistakes":["Lasciare cadere il bacino","Trattenere il respiro"],"tip":"Interrompi quando perdi la posizione."},
+        "Face pull": {"muscles":"Deltoidi posteriori e muscoli scapolari","keywords":["facepull","face pull al cavo"],"image":null,"execution":"Con corda al cavo alto, tira verso il viso mantenendo il tronco stabile e i gomiti orientati lateralmente entro un'ampiezza confortevole.","mistakes":["Inarcare la schiena","Usare troppo carico"],"tip":"Privilegia il controllo rispetto al peso."}
     },
 
     find(exerciseName) {
