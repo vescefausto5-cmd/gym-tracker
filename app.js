@@ -345,7 +345,7 @@ const GymDB = {
     },
 
     saveData(data) {
-        try { localStorage.setItem(this.key, JSON.stringify(data)); } catch {}
+        try { localStorage.setItem(this.key, JSON.stringify(data)); return true; } catch (error) { console.error("Salvataggio Gym Tracker non riuscito:", error); return false; }
     },
 
     getDraft() {
@@ -366,8 +366,8 @@ const GymDB = {
 
 let gymData = GymDB.getData();
 
-function saveGymData() { GymDB.saveData(gymData); }
-function saveWorkout(workout) { gymData.workouts.push(workout); saveGymData(); }
+function saveGymData() { return GymDB.saveData(gymData); }
+function saveWorkout(workout) { gymData.workouts.push(workout); if (saveGymData()) return true; gymData.workouts.pop(); return false; }
 function saveBodyWeight(entry) { gymData.bodyWeight.push(entry); gymData.profile.weight = entry.weight; saveGymData(); }
 function saveCardio(entry) { gymData.cardio.push(entry); saveGymData(); }
 
@@ -917,7 +917,7 @@ function finishWorkout() {
         exercises: JSON.parse(JSON.stringify(currentWorkout))
     };
 
-    saveWorkout(workout);
+    if (!saveWorkout(workout)) { alert("Salvataggio non riuscito. La sessione resta aperta: libera spazio o riprova prima di chiudere l’app."); return; }
     GymDB.clearDraft();
     stopRestTimer();
     releaseScreenWakeLock();
