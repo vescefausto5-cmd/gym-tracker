@@ -41,11 +41,7 @@
 
 <main class="app-container">
 
-    <section class="welcome">
-        <p class="eyebrow">IL TUO FITNESS TRACKER</p>
-        <h2>Ogni allenamento<br><span>è un passo avanti.</span></h2>
-        <p>Costanza, progressione e risultati.</p>
-    </section>
+    
 
     <!-- PERSONALIZZAZIONE TEMA -->
     <details class="settings-panel"><summary>Impostazioni</summary><section class="theme-panel">
@@ -73,13 +69,7 @@
     <!-- ALLENAMENTO -->
     <section id="workout" class="app-section active">
 
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">SCHEDA DI OGGI</p>
-                <h2>Allenamento</h2>
-            </div>
-            <span class="section-tag">FULL BODY</span>
-        </div>
+        <div class="training-label"><span>IL TUO PROGRAMMA</span><span>FULL BODY</span></div>
 
         <div class="routine-bar">
             <div class="routine-selector">
@@ -87,14 +77,12 @@
                 <button class="routine-button" data-routine="B">Scheda B</button>
                 <button class="routine-button" data-routine="C">Scheda C</button>
             </div>
-            <div class="routine-tools">
-                <button type="button" id="toggle-add-exercise" class="secondary-button accent-outline">+ Aggiungi esercizio</button>
-                <button type="button" id="reset-workout" class="secondary-button">Azzera serie</button>
-            </div>
+            
         </div>
 
         <!-- PANNELLO AGGIUNTA ESERCIZIO CON AUTOCOMPLETAMENTO DATABASE -->
-        <div id="add-exercise-panel" class="panel add-exercise-panel hidden">
+        <button type="button" id="toggle-add-exercise" class="floating-add" aria-label="Aggiungi esercizio">+</button>
+        <div id="add-exercise-panel" class="panel add-exercise-panel hidden" role="dialog" aria-modal="true" aria-label="Aggiungi esercizio">
             <div class="panel-heading">
                 <div>
                     <h3>Aggiungi esercizio alla scheda</h3>
@@ -126,19 +114,23 @@
 
             <div class="add-exercise-footer">
                 <button type="button" id="confirm-add-exercise" class="primary-button">Inserisci nella scheda</button>
-                <button type="button" id="restore-default-routine" class="secondary-button">Ripristina scheda originale</button>
+                
             </div>
         </div>
 
         <div id="routine-summary" class="routine-summary"></div>
+        <button id="start-training" class="primary-button start-training">▶ Inizia allenamento</button>
+        <div class="quick-stats"><div><strong id="quick-workouts">—</strong><small>Allenamenti</small></div><div><strong id="quick-sets">—</strong><small>Serie totali</small></div><div><strong id="quick-weight">—</strong><small>Peso attuale</small></div></div>
 
         <div id="workout-tips"></div>
 
+        <h3 class="exercise-list-title">Esercizi della scheda</h3>
         <div id="exercise-list" class="exercise-list"></div>
 
         <button id="finish-workout" class="primary-button">
             Termina allenamento
         </button>
+        <details class="management-panel"><summary>Gestione scheda</summary><div class="routine-tools"><button type="button" id="reset-workout" class="secondary-button">Azzera serie</button><button type="button" id="restore-default-routine" class="secondary-button">Ripristina scheda originale</button></div></details>
 
     </section>
 
